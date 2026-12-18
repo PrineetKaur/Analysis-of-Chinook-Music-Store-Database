@@ -1,0 +1,368 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small stand-in for the Chinook tables the script reads (the original libname points at a local drive) */
+5          libname chinook ".";
+NOTE: Libref CHINOOK was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e398661b94494f39bf06cb8e86189f6a
+6
+7          data chinook.customers;
+8            input CustomerID FirstName :$10. LastName :$10. Company :$12. Country :$14. SupportRepID;
+9            datalines;
+20         ;
+21         run;
+
+NOTE: The data set CHINOOK.CUSTOMERS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         data chinook.employees;
+24           infile datalines dlm='|';
+25           input EmployeeID LastName :$10. FirstName :$10. Title :$30. BirthDate :datetime18. HireDate :datetime18. Country :$8.;
+26           format BirthDate HireDate datetime20.;
+27           datalines;
+32         ;
+33         run;
+
+NOTE: The data set CHINOOK.EMPLOYEES has 4 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         data chinook.invoices;
+36           input InvoiceID CustomerID InvoiceDate :datetime18. BillingCountry :$14. Total;
+37           format InvoiceDate datetime20.;
+38           datalines;
+51         ;
+52         run;
+
+NOTE: The data set CHINOOK.INVOICES has 12 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data chinook.invoice_items;
+55           input InvoiceLineID InvoiceID TrackID UnitPrice Quantity;
+56           datalines;
+74         ;
+75         run;
+
+NOTE: The data set CHINOOK.INVOICE_ITEMS has 17 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         data chinook.tracks;
+78           input TrackID Name :$14. Composer :$10. MediaTypeID GenreID AlbumID Milliseconds Bytes UnitPrice;
+79           datalines;
+92         ;
+93         run;
+
+NOTE: The data set CHINOOK.TRACKS has 12 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         data chinook.media_types;
+96           input MediaTypeID Name :$20.;
+97           datalines;
+100        ;
+101        run;
+
+NOTE: The data set CHINOOK.MEDIA_TYPES has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        data chinook.genres;
+104          input GenreID Name :$10.;
+105          datalines;
+109        ;
+110        run;
+
+NOTE: The data set CHINOOK.GENRES has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        data chinook.artists;
+113          input ArtistID Name :$12.;
+114          datalines;
+118        ;
+119        run;
+
+NOTE: The data set CHINOOK.ARTISTS has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        data chinook.albums;
+122          input AlbumID Title :$14. ArtistID;
+123          datalines;
+127        ;
+128        run;
+
+NOTE: The data set CHINOOK.ALBUMS has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        data chinook.playlists;
+131          input PlaylistID Name :$12.;
+132          datalines;
+135        ;
+136        run;
+
+NOTE: The data set CHINOOK.PLAYLISTS has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137
+138        data chinook.playlist_track;
+139          input PlaylistID TrackID;
+140          datalines;
+152        ;
+153        run;
+
+NOTE: The data set CHINOOK.PLAYLIST_TRACK has 11 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155        data chinook.album_genre;
+156          input AlbumID Genre :$10.;
+157          datalines;
+161        ;
+162        run;
+
+NOTE: The data set CHINOOK.ALBUM_GENRE has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+163
+164        PROC SQL;
+165        title'Table for Purchase Strategy';
+166        	SELECT distinct g.Name as Genre_name, count(i.invoiceId) as Nbr_of_Orders, i.billingcountry as Country
+167        		from chinook.playlists as p,
+168        			 chinook.playlist_track as pt,
+169        			 chinook.genres as g,
+170        			 chinook.tracks as t,
+171        			 chinook.invoice_items as itm,
+172        			 chinook.invoices as i
+173        	where p.playlistID = pt.playlistID
+174        		and g.genreID = t.genreID
+175        		and pt.trackID = t.trackID
+176        		and itm.trackID = t.trackID
+177        		and itm.invoiceID = i.invoiceID
+178        		and  i.billingcountry = 'USA'
+179        	GROUP BY g.Name
+180        	ORDER BY 2 desc;
+NOTE: The query requires remerging summary statistics back with the original data.
+181        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+182
+183
+184        PROC SQL;
+185        title'Table for Product Sales Strategy';
+186        SELECT Sales_Type,count(invoiceID) as Count_of_Product_Purchased
+187        	FROM
+188        		(SELECT invoiceID, "Single Track Purchase" as Sales_Type
+189        			FROM chinook.invoice_items
+190        			GROUP BY invoiceID
+191        			HAVING count(distinct TrackID) = 1
+192        		UNION
+193        		SELECT invoiceID, "Multiple Track Purchase" as Sales_Type
+194        			FROM chinook.invoice_items
+195        			GROUP BY invoiceID
+196        			HAVING count(distinct TrackID) ne 1)
+197        GROUP BY Sales_Type;
+198        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+199
+200
+201        PROC SQL OUTOBS=20;
+202        title'Table for New Product Development';
+203        	SELECT distinct g.Name as Genre_name, a.Name as Artist_Name, count(i.invoiceId) as Nbr_of_Orders
+204        		from chinook.playlists as p,
+205        			 chinook.playlist_track as pt,
+206        			 chinook.genres as g,
+207        			 chinook.tracks as t,
+208        			 chinook.invoice_items as itm,
+209        			 chinook.invoices as i,
+210        			 chinook.artists as a,
+211        			 chinook.albums as alb
+212        	where p.playlistID = pt.playlistID
+213        		and g.genreID = t.genreID
+214        		and pt.trackID = t.trackID
+215        		and itm.trackID = t.trackID
+216        		and itm.invoiceID = i.invoiceID
+217        		and a.artistID = alb.artistID
+218        		and alb.albumID = t.albumID
+219        		and  i.billingcountry = 'Canada'
+220        	GROUP BY a.Name
+221        	ORDER BY 3 desc;
+NOTE: The query requires remerging summary statistics back with the original data.
+222        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+223
+224        QUIT;
+225
+226        PROC SQL outobs=10;
+227        title'Table for Operational Efficiency';
+228        SELECT DISTINCT(a.Country), Sum(b.Total) as Total_Sales
+229        	FROM chinook.customers as a, chinook.invoices as b
+230        	GROUP BY Country
+231        	ORDER BY Total_Sales desc;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+232        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+233
+234        PROC SQL outobs=5;
+235        title 'Table1 for Marketing Campaigns (Top 5 Countries with Least Customers)';
+236        SELECT DISTINCT(a.Country), Count(a.CustomerID) as Number_Of_Customers
+237        	FROM chinook.customers as a, chinook.invoices as b
+238        	GROUP BY Country
+239        	ORDER BY 2;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+WARNING: Statement terminated early due to OUTOBS=5 option.
+240        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+241
+242        PROC SQL;
+243        title'Table2 for Marketing Campaigns (Customers for Target Campaigns)';
+244        SELECT FirstName,LastName,Country
+245        	FROM chinook.customers
+246        WHERE Country IN("Austria","Finland","Spain","Chile", "Norway");
+247        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+248
+249
+250        PROC SQL outobs=5;
+251        title'Table for Loyalty Rewards';
+252        SELECT DISTINCT i.customerID, c.FirstName as First_Name, c.LastName as Last_Name,
+253        			 int((Max(Datepart(InvoiceDate)) - Min(Datepart(InvoiceDate))))/365.25 as Loyalty_Period,
+254        			 Count(InvoiceID) as Number_Of_Orders
+255        	FROM chinook.invoices as i,
+256        		 chinook.customers as c
+257        	WHERE i.customerID = c.customerID
+258        	GROUP BY i.CustomerID
+259        	ORDER BY Loyalty_Period DESC;
+WARNING: Statement terminated early due to OUTOBS=5 option.
+NOTE: The query requires remerging summary statistics back with the original data.
+260        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+261
+262
+263        PROC SQL;
+264        title'Table for Product Marketing Strategy';
+265        SELECT mt.Name as Media_Type_Name, count(distinct t.TrackID) as Nbr_of_Tracks_Sold
+266        	FROM chinook.Tracks as t,
+267        		 chinook.Media_Types as mt
+268        	WHERE t.MediaTypeID = mt.MediaTypeID
+269        	GROUP BY 1
+270        	ORDER BY 2 desc;
+271        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+272
+273
+274        PROC SQL;
+275        title'Table for Employee Recognition';
+276        SELECT b.supportRepID as EmployeeID, count(distinct(a.InvoiceID)) as Invoices_Made, Sum(a.Total) as TotalSales
+277        	FROM chinook.invoices as a, chinook.customers as b, chinook.employees as c
+278        	WHERE a.customerID = b.customerID
+279        	GROUP BY b.supportrepID;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+280        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+281
+282
+283        PROC SQL;
+284        title'Table for Customer Service';
+285        SELECT DISTINCT e.employeeID as SupportRepID, e.title as Title, e.country as Country, e.Firstname, e.Lastname,
+286        	year(today()) - year(datepart(e.BirthDate)) as Age, abs(int((Datepart(hiredate)) - (Datepart(today())))/365.25) as Tenure_of_Agent, Sum(i.Total) as Total_Sales
+287        	FROM chinook.employees as e,
+288        		 chinook.customers as c,
+289        		 chinook.invoices as i
+290        	WHERE e.employeeID = c.supportRepID
+291        		AND c.customerID = i.customerID
+292        		AND title contains "Sales Support Agent"
+293        	GROUP BY 1;
+NOTE: The query requires remerging summary statistics back with the original data.
+294        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+295
+296
+297
+298
+299
+300
+301
+302
+303

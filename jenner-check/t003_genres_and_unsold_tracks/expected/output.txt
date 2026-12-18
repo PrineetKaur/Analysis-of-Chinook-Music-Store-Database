@@ -1,0 +1,88 @@
+                                       Insights on Genres, Tracks and Media types                                      1
+                                                                                   04:07 Friday, December 18, 2026
+
+Nbr_SongCopiesSold  TrackName       TrackComposer  Song_Minutes  Megabytes  MediaType             AlbumGenre
+AlbumTitle      TrackGenre
+------------------------------------------------------------------------------------------------------------
+                 2  Echo            Gray               4.166667        8.5  MPEG_audio            Jazz
+Night_Sets      Pop
+
+                 1  Ember           Roca               3.666667        7.2  AAC_audio             Pop
+Open_Air        Jazz
+
+                 1  Harbor          Lee                       3          5  AAC_audio             Jazz
+Night_Sets      Jazz
+
+                 1  Lantern         Fox                     3.5          7  AAC_audio             Pop
+Open_Air        Jazz
+
+                 1  Midnight        Lee                4.333333          9  MPEG_audio            Jazz
+Night_Sets      Pop
+
+                 1  Oasis           Gray               3.166667          6  MPEG_audio            Rock
+First_Light     Rock
+
+                 1  Parade          Fox                       5        9.5  MPEG_audio            Pop
+Open_Air        Pop
+
+                 1  Skyline         Rivers             3.333333        6.5  MPEG_audio            Rock
+First_Light     Rock
+
+                 2  Skyline         Rivers             3.333333        6.5  MPEG_audio            Rock
+First_Light     Rock
+
+                 1  Thunder         Rivers                    4          8  MPEG_audio            Rock
+First_Light     Rock
+
+                 2  Thunder         Rivers                    4          8  MPEG_audio            Rock
+First_Light     Rock
+
+                                       Yearly purchase trend of High Price Tracks                                      2
+                                                                                   04:07 Friday, December 18, 2026
+
+    Year  Nbr_Tracks  UnitPrice
+-------------------------------
+    2009           2       1.99
+    2011           2       1.99
+    2013           1       1.99
+
+                                                  List of Unsold Songs             04:07 Friday, December 18, 2026     3
+
+Track_ID  Track_Name      Track_Size_in_MB
+------------------------------------------
+      11  Drift                        5.2
+      12  Haze                         6.6
+      10  Static                       7.4
+
+                                         Bytes Saved by Deleting Unsold Tracks     04:07 Friday, December 18, 2026     4
+
+  Number
+      of
+  Unsold  Total_Bytes_Saved
+  Tracks              in MB
+---------------------------
+       3               19.2
+
+                                           Top 5 Albums with MAX Unsold Songs      04:07 Friday, December 18, 2026     5
+
+ AlbumID  Nbr_UnsoldSongs
+-------------------------
+       2                1
+       3                1
+       1                1
+
+                                           Top 5 Genres with MAX Unsold Songs      04:07 Friday, December 18, 2026     6
+
+ GenreID  Nbr_UnsoldSongs
+-------------------------
+       2                1
+       3                1
+       1                1
+
+                                         Top 5 MediaTypes with MAX Unsold Songs                                        7
+                                                                                   04:07 Friday, December 18, 2026
+
+MediaTypeID  Nbr_UnsoldSongs
+----------------------------
+          1                2
+          2                1

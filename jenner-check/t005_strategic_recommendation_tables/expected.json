@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-18T04:07:46.422409Z",
+  "_captured_run_id": "r_e398661b94494f39bf06cb8e86189f6a",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set CHINOOK.CUSTOMERS has 10 observations and 6 variables.",
+    "NOTE: The data set CHINOOK.EMPLOYEES has 4 observations and 7 variables.",
+    "NOTE: The data set CHINOOK.INVOICES has 12 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Statement terminated early due to OUTOBS=5 option.",
+      "Statement terminated early due to OUTOBS=5 option."
+    ]
+  }
+}

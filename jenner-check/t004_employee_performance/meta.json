@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_employee_performance",
+  "source_file": "Individual Assignment.sas",
+  "source_blob_sha": "4cbf827dad3e5a06d050b5bbad14cc45416b2e91",
+  "source_commit": "c2a6dab1c424d547d3149077f5c1c649bc1d6d11",
+  "notes": "PROC SQL steps from lines 190-251: employee counts, retirement, tenure, revenue per employee; unmodified. autoexec supplies small mock Chinook tables because the original libname points at a local drive."
+}

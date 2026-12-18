@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T04:07:43.769246Z",
+  "_captured_run_id": "r_f0f981e26b534991b1ddbd01e0559e77",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CHINOOK.CUSTOMERS has 10 observations and 6 variables.",
+    "NOTE: The data set CHINOOK.EMPLOYEES has 4 observations and 7 variables.",
+    "NOTE: The data set CHINOOK.INVOICES has 12 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

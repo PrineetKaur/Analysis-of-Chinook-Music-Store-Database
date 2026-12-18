@@ -1,0 +1,90 @@
+                                              Table for Purchase Strategy          04:07 Friday, December 18, 2026     1
+
+Genre_name  Nbr_of_Orders  Country
+-----------------------------------------
+Rock                    2  USA
+
+                                            Table for Product Sales Strategy       04:07 Friday, December 18, 2026     2
+
+Sales_Type               Count_of_Product_Purchased
+---------------------------------------------------
+Multiple Track Purchase                           4
+Single Track Purchase                             8
+
+                                           Table for New Product Development       04:07 Friday, December 18, 2026     3
+
+Genre_name  Artist_Name   Nbr_of_Orders
+---------------------------------------
+Pop         Lee_Trio                  3
+Jazz        Lee_Trio                  3
+Pop         Fox_Band                  1
+
+                                            Table for Operational Efficiency       04:07 Friday, December 18, 2026     4
+
+Country         Total_Sales
+---------------------------
+Norway                42.57
+Germany               42.57
+USA                   42.57
+Austria               42.57
+Canada                42.57
+Finland               42.57
+Spain                 42.57
+Chile                 42.57
+France                42.57
+Brazil                42.57
+
+                         Table1 for Marketing Campaigns (Top 5 Countries with Least Customers)                         5
+                                                                                   04:07 Friday, December 18, 2026
+
+Country         Number_Of_Customers
+-----------------------------------
+Norway                           12
+Germany                          12
+USA                              12
+Austria                          12
+Brazil                           12
+
+                            Table2 for Marketing Campaigns (Customers for Target Campaigns)                            6
+                                                                                   04:07 Friday, December 18, 2026
+
+FirstName   LastName    Country
+--------------------------------------
+Lars        Berg        Norway
+Eva         Novak       Austria
+Kim         Lee         Finland
+Pia         Roca        Spain
+Leo         Diaz        Chile
+
+                                               Table for Loyalty Rewards           04:07 Friday, December 18, 2026     7
+
+CustomerID  First_Name  Last_Name   Loyalty_Period  Number_Of_Orders
+--------------------------------------------------------------------
+         4  Tom         Gray              3.633128                 2
+         6  Jon         Fox               2.521561                 2
+         1  Ana         Silva                    0                 1
+         2  Lars        Berg                     0                 1
+         3  Mia         Koch                     0                 1
+
+                                          Table for Product Marketing Strategy     04:07 Friday, December 18, 2026     8
+
+Media_Type_Name       Nbr_of_Tracks_Sold
+----------------------------------------
+MPEG_audio                             8
+AAC_audio                              4
+
+                                             Table for Employee Recognition        04:07 Friday, December 18, 2026     9
+
+EmployeeID  Invoices_Made  TotalSales
+-------------------------------------
+         3              4       91.08
+         4              3       31.68
+         5              5       47.52
+
+                                               Table for Customer Service          04:07 Friday, December 18, 2026    10
+
+SupportRepID  Title                           Country   FirstName   LastName         Age  Tenure_of_Agent  Total_Sales
+----------------------------------------------------------------------------------------------------------------------
+           3  Sales Support Agent             Canada    Jane        Peacock           47         42.24778        22.77
+           4  Sales Support Agent             Canada    Margaret    Park              73          43.3347         7.92
+           5  Sales Support Agent             Canada    Steve       Johnson           55         43.79192        11.88
