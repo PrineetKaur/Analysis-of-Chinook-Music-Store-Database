@@ -1,0 +1,82 @@
+                                               Total number of Employees           04:07 Friday, December 18, 2026     1
+
+
+--------
+       4
+
+                                               Employees about to Retire           04:07 Friday, December 18, 2026     2
+
+EmployeeID  LastName    FirstName   Employee_Title
+------------------------------------------------------------------
+         4  Park        Margaret    Sales Support Agent
+
+                                                  Employee Tenure Data             04:07 Friday, December 18, 2026     3
+
+EmployeeID  LastName    FirstName   Employee_Title                  Tenure_of_Emp
+---------------------------------------------------------------------------------
+         1  Adams       Andrew      General Manager                      42.61739
+         3  Peacock     Jane        Sales Support Agent                  42.24778
+         4  Park        Margaret    Sales Support Agent                   43.3347
+         5  Johnson     Steve       Sales Support Agent                  43.79192
+
+                                         Employee Performance across Countries     04:07 Friday, December 18, 2026     4
+
+                                    Orders(Invoices                                          Avg_Revenue
+First Name  Last Name   EmployeeID            made)  Nbr_CustomersServed  Revenue_Generated    per Order
+Billing_Country
+--------------------------------------------------------------------------------------------------------
+Jane        Peacock              3                1                    1               1.98         1.98
+Brazil
+
+Jane        Peacock              3                1                    1               8.91         8.91
+Finland
+
+Jane        Peacock              3                1                    1               5.94         5.94
+France
+
+Jane        Peacock              3                1                    1               5.94         5.94
+Germany
+
+Margaret    Park                 4                1                    1               1.98         1.98
+Austria
+
+Margaret    Park                 4                1                    1               3.96         3.96
+Norway
+
+Margaret    Park                 4                1                    1               1.98         1.98
+Spain
+
+Steve       Johnson              5                2                    1               4.95        2.475
+Canada
+
+Steve       Johnson              5                1                    1               3.96         3.96
+Chile
+
+Steve       Johnson              5                2                    1               2.97        1.485
+USA
+
+                                          Total Sales done by each Salesperson     04:07 Friday, December 18, 2026     5
+
+EmployeeID  Invoices_Made  TotalSales
+-------------------------------------
+         3              4       22.77
+         4              3        7.92
+         5              5       11.88
+
+                             Total Sales for Supervisors (Sales Manager & General Manager)                             6
+                                                                                   04:07 Friday, December 18, 2026
+
+Invoices_Made  TotalSales
+-------------------------
+           12       42.57
+
+                                            Summary of Employee Performance        04:07 Friday, December 18, 2026     7
+
+                                                                            Average
+                                                                            revenue
+                                    Orders(Invoices  Customers    Revenue       per
+First Name  Last Name   EmployeeID            made)     served  Generated     order
+-----------------------------------------------------------------------------------
+Jane        Peacock              3                4          4      22.77    5.6925
+Margaret    Park                 4                3          3       7.92      2.64
+Steve       Johnson              5                5          3      11.88     2.376

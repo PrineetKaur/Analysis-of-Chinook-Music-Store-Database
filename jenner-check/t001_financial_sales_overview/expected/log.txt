@@ -1,0 +1,241 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small stand-in for the Chinook tables the script reads (the original libname points at a local drive) */
+5          libname chinook ".";
+NOTE: Libref CHINOOK was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f8114504d8374266b4d03916d447442d
+6
+7          data chinook.customers;
+8            input CustomerID FirstName :$10. LastName :$10. Company :$12. Country :$14. SupportRepID;
+9            datalines;
+20         ;
+21         run;
+
+NOTE: The data set CHINOOK.CUSTOMERS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         data chinook.employees;
+24           infile datalines dlm='|';
+25           input EmployeeID LastName :$10. FirstName :$10. Title :$30. BirthDate :datetime18. HireDate :datetime18. Country :$8.;
+26           format BirthDate HireDate datetime20.;
+27           datalines;
+32         ;
+33         run;
+
+NOTE: The data set CHINOOK.EMPLOYEES has 4 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         data chinook.invoices;
+36           input InvoiceID CustomerID InvoiceDate :datetime18. BillingCountry :$14. Total;
+37           format InvoiceDate datetime20.;
+38           datalines;
+51         ;
+52         run;
+
+NOTE: The data set CHINOOK.INVOICES has 12 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data chinook.invoice_items;
+55           input InvoiceLineID InvoiceID TrackID UnitPrice Quantity;
+56           datalines;
+74         ;
+75         run;
+
+NOTE: The data set CHINOOK.INVOICE_ITEMS has 17 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         data chinook.tracks;
+78           input TrackID Name :$14. Composer :$10. MediaTypeID GenreID AlbumID Milliseconds Bytes UnitPrice;
+79           datalines;
+92         ;
+93         run;
+
+NOTE: The data set CHINOOK.TRACKS has 12 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         data chinook.media_types;
+96           input MediaTypeID Name :$20.;
+97           datalines;
+100        ;
+101        run;
+
+NOTE: The data set CHINOOK.MEDIA_TYPES has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        data chinook.genres;
+104          input GenreID Name :$10.;
+105          datalines;
+109        ;
+110        run;
+
+NOTE: The data set CHINOOK.GENRES has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        data chinook.artists;
+113          input ArtistID Name :$12.;
+114          datalines;
+118        ;
+119        run;
+
+NOTE: The data set CHINOOK.ARTISTS has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        data chinook.albums;
+122          input AlbumID Title :$14. ArtistID;
+123          datalines;
+127        ;
+128        run;
+
+NOTE: The data set CHINOOK.ALBUMS has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        data chinook.playlists;
+131          input PlaylistID Name :$12.;
+132          datalines;
+135        ;
+136        run;
+
+NOTE: The data set CHINOOK.PLAYLISTS has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137
+138        data chinook.playlist_track;
+139          input PlaylistID TrackID;
+140          datalines;
+152        ;
+153        run;
+
+NOTE: The data set CHINOOK.PLAYLIST_TRACK has 11 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155        data chinook.album_genre;
+156          input AlbumID Genre :$10.;
+157          datalines;
+161        ;
+162        run;
+
+NOTE: The data set CHINOOK.ALBUM_GENRE has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+163
+164        PROC SQL;
+165        title "Yearly Trend of Invoices";
+166        SELECT Year(datepart(InvoiceDate)) as Year, Count(DISTINCT(b.InvoiceID)) 'Nbr_of_Orders',
+167        		Sum(b.Quantity)/Count(DISTINCT(b.InvoiceID)) 'Avg_Nbr_Tracks_per_Order',
+168        		Sum(b.UnitPrice)/Count(DISTINCT(b.InvoiceID)) 'Avg_Revenue_per_Order'
+169        	FROM chinook.invoice_items as b, chinook.invoices as a
+170        	WHERE a.invoiceID = b.invoiceID
+171        	GROUP BY Year;
+172        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+173
+174
+175        PROC SQL;
+176        title 'Monthy Sales and Number of Invoices';
+177        SELECT DISTINCT(MONTH(DATEPART(InvoiceDate))) as Month, Year(DATEPART(InvoiceDate)) as Year,
+178        		Sum(TOTAL) as TotalSales, Count(InvoiceID) as Nbr_of_Invoices
+179        	FROM chinook.invoices
+180        	GROUP BY Month, Year
+181        	ORDER BY Year, Month;
+182        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        /*How many purchases are made per invoice?*/
+185
+186        PROC SQL;
+187        title 'Revenue and Quantity per Invoice';
+188        SELECT DISTINCT(InvoiceID) as Invoice_ID, Count(Quantity) as PurchasesMade, Sum(UnitPrice) as OrderCost
+189        	FROM chinook.invoice_items
+190        	GROUP BY InvoiceID;
+191        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+192
+193        PROC SQL;
+194        title 'Overview of Invoices';
+195        SELECT Count(DISTINCT(InvoiceID)) as Nbr_of_Orders, Sum(Quantity)/Count(DISTINCT(InvoiceID)) as Average_QuantityPerOrder, SUM(UnitPrice)/Count(DISTINCT(InvoiceID)) as Average_RevenuePerOrder
+196        	FROM chinook.invoice_items;
+197        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+198
+199        /*Summary of the complete Sales Data*/
+200
+201        PROC SQL;
+202        title 'Overall Sales Overview';
+203        SELECT Count(Distinct(a.InvoiceID)) 'Nbr_of_Orders(Invoices)', Count(Distinct(a.CustomerID)) 'Nbr_of_Customers',
+204        	   Count(Distinct(b.TrackID)) 'Nbr_TracksSold', Sum(b.Quantity) 'Total_Quantity', Sum(a.Total) 'Total_Revenue',
+205        	   Count(Distinct(A.BillingCountry)) 'Nbr_of_Countries',
+206        	   int(max(datepart(a.invoicedate)) - min(datepart(a.invoicedate)))/365.25 'Total_Years'
+207        	FROM chinook.invoices as a, chinook.invoice_items as b
+208        	WHERE a.invoiceID = b.invoiceID;
+209        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+210

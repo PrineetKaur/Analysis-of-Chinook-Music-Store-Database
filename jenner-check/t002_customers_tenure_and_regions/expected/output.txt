@@ -1,0 +1,44 @@
+                                              No. of Customers per Company         04:07 Friday, December 18, 2026     1
+
+Number_of_Customers  Company
+---------------------------------
+                  8
+                  1  Acme
+                  1  Embraer
+
+                                               Top 10 Customers by Tenure          04:07 Friday, December 18, 2026     2
+
+CustomerID  Number_Of_Orders  Most_Recent_Order  First_Order    Tenure  Average_Sales
+-------------------------------------------------------------------------------------
+         4                 2            28NOV13      11APR10  3.633128          1.485
+         6                 2            09DEC13      02JUN11  2.521561          2.475
+         8                 1            25AUG12      25AUG12         0           1.98
+         5                 1            19MAY11      19MAY11         0           1.98
+         2                 1            22FEB09      22FEB09         0           3.96
+         7                 1            14JUL12      14JUL12         0           8.91
+         3                 1            03MAR10      03MAR10         0           5.94
+         9                 1            06SEP13      06SEP13         0           3.96
+        10                 1            17OCT13      17OCT13         0           5.94
+         1                 1            05JAN09      05JAN09         0           1.98
+
+                                           Customer distribution Countrywise       04:07 Friday, December 18, 2026     3
+
+Country         Number_Of_Customers     Total  Region
+-------------------------------------------------------
+Brazil                           12     42.57  Americas
+Norway                           12     42.57  Europe
+Germany                          12     42.57  Europe
+USA                              12     42.57  Americas
+Austria                          12     42.57  Europe
+Canada                           12     42.57  Americas
+Finland                          12     42.57  Europe
+Spain                            12     42.57  Europe
+Chile                            12     42.57  Americas
+France                           12     42.57  Europe
+
+                                            Customer distribution Regionwise       04:07 Friday, December 18, 2026     4
+
+Number_Of_Orders     Total  Region
+------------------------------------
+              72    255.42  Europe
+              48    170.28  Americas
